@@ -3,11 +3,11 @@
   "description": "The Renovate rules shared by the CadworkNA repositories.",
   "extends": [
     "config:recommended",
-    "schedule:weekly",
     ":approveMajorUpdates",
     ":enablePreCommit"
   ],
   "timezone": "America/Toronto",
+  "schedule": ["* * * * 2"],
   "minimumReleaseAge": "7 days",
   "pep621": {
     "rangeStrategy": "update-lockfile"
