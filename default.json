@@ -1,0 +1,38 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "The Renovate rules shared by the CadworkNA repositories.",
+  "extends": [
+    "config:recommended",
+    "schedule:weekly",
+    ":approveMajorUpdates",
+    ":enablePreCommit"
+  ],
+  "timezone": "America/Toronto",
+  "minimumReleaseAge": "7 days",
+  "pep621": {
+    "rangeStrategy": "update-lockfile"
+  },
+  "packageRules": [
+    {
+      "description": "One pull request a week for everything that is not a major update.",
+      "groupName": "all non-major dependencies",
+      "groupSlug": "all-minor-patch",
+      "matchPackageNames": ["*"],
+      "matchUpdateTypes": ["minor", "patch", "digest"]
+    },
+    {
+      "description": "A new Python minor is a change of its own, not a routine update: it waits for a tick on the Dependency Dashboard and gets a pull request of its own.",
+      "matchPackageNames": ["python"],
+      "matchUpdateTypes": ["minor"],
+      "groupName": null,
+      "groupSlug": null,
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "A new digest of the same image tag is taken without the wait: a tag such as python:3.14-alpine is pushed again more often than every 7 days, and ghcr.io gives no dates, so it would never pass.",
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["digest"],
+      "minimumReleaseAge": null
+    }
+  ]
+}
